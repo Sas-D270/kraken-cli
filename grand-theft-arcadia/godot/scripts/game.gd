@@ -148,6 +148,8 @@ func _enter_vehicle() -> void:
 	active_vehicle = true
 	player.visible = false
 	player.set_physics_process(false)
+	player.camera.current = false
+	car.camera.current = true
 	car.set_physics_process(true)
 	car.global_position = player.global_position + Vector3(0.8, 0, 0)
 	car.rotation.y = player.rotation.y
@@ -160,6 +162,8 @@ func _exit_vehicle() -> void:
 	player.rotation.y = car.rotation.y
 	player.visible = true
 	player.set_physics_process(true)
+	player.camera.current = true
+	car.camera.current = false
 	car.set_physics_process(false)
 	car.velocity = Vector3.ZERO
 
