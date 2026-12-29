@@ -59,7 +59,7 @@ class MainActivity : Activity() {
                 p.color=if(i%3==0) Color.rgb(72,83,88) else if(i%3==1) Color.rgb(88,91,86) else Color.rgb(62,75,83)
                 c.drawRoundRect(b,12f,12f,p)
                 p.color=Color.rgb(137,157,158)
-                for (wx in b.left+18 until b.right.toInt()-10 step 34) for (wy in b.top+18 until b.bottom.toInt()-10 step 34) c.drawRect(wx.toFloat(),wy.toFloat(),wx+9f,wy+12f,p)
+                for (wx in b.left.toInt()+18 until b.right.toInt()-10 step 34) for (wy in b.top.toInt()+18 until b.bottom.toInt()-10 step 34) c.drawRect(wx.toFloat(),wy.toFloat(),wx+9f,wy+12f,p)
             }
             p.color=Color.rgb(255,196,74); c.drawCircle(worldW*.72f,worldH*.25f,34f,p)
             p.color=Color.BLACK; p.textSize=30f; c.drawText("M",worldW*.72f-10,worldH*.25f+10,p)
