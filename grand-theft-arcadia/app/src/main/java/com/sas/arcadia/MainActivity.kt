@@ -184,10 +184,12 @@ private class ArcadiaRenderer(private val stats: (Int,Float,String)->Unit) : GLS
         cameraY += (5.4f-cameraY)*blend
         Matrix.setLookAtM(view,0,cameraX,cameraY,cameraZ,carX,.7f,carZ-2f,0f,1f,0f)
 
-        val mission = missions[missionIndex.coerceAtMost(missions.lastIndex)]
-        if (hypot(carX-mission.x,carZ-mission.z) < 5.5f) {
-            cash += mission.reward
-            if (missionIndex < missions.lastIndex) missionIndex++
+        if (missionIndex < missions.size) {
+            val mission = missions[missionIndex]
+            if (hypot(carX-mission.x,carZ-mission.z) < 5.5f) {
+                cash += mission.reward
+                missionIndex++
+            }
         }
 
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT or GLES20.GL_DEPTH_BUFFER_BIT)
@@ -221,8 +223,9 @@ private class ArcadiaRenderer(private val stats: (Int,Float,String)->Unit) : GLS
 
         // Mission beacon: colour changes as the player advances through the story.
         if (missionIndex < missions.size) {
-            box(mission.x,1.8f,mission.z,.75f,3.2f,.75f,1f,.66f,.19f)
-            box(mission.x,.08f,mission.z,4.2f,.12f,4.2f,.92f,.48f,.10f)
+            val active = missions[missionIndex]
+            box(active.x,1.8f,active.z,.75f,3.2f,.75f,1f,.66f,.19f)
+            box(active.x,.08f,active.z,4.2f,.12f,4.2f,.92f,.48f,.10f)
         }
 
         val car = FloatArray(16)
