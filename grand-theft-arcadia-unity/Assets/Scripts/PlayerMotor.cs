@@ -49,7 +49,7 @@ namespace Arcadia
             if (direction.sqrMagnitude > 0.02f)
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 12f * Time.deltaTime);
 
-            if (MobileInput.ConsumeInteract() && nearbyVehicle != null) EnterVehicle();
+            if (MobileInput.ConsumeInteract() && nearbyVehicle != null && Vector3.Distance(transform.position, nearbyVehicle.transform.position) <= 3.5f) EnterVehicle();
         }
 
         private void UpdateCamera()
