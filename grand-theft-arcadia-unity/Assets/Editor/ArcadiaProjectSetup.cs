@@ -40,6 +40,24 @@ namespace Arcadia.Editor
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
         }
 
+        public static void BuildAndroidCi()
+        {
+            EnsureProjectReady();
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
+                throw new System.Exception("Android Build Support is not installed in this Unity editor.");
+            if (!Directory.Exists("Build")) Directory.CreateDirectory("Build");
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = "Build/GrandTheftArcadia.apk",
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            };
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                throw new System.Exception("Android APK build failed: " + report.summary.result);
+        }
+
         [MenuItem("Arcadia/Build Android APK")]
         public static void BuildAndroidApk()
         {
