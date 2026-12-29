@@ -36,8 +36,8 @@ jobs:
       - name: Publish direct APK download
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: arcadia-v0.2.0
-          name: Grand Theft Arcadia 3D Android Playtest 0.2.0
+          tag_name: arcadia-v0.3.0
+          name: Grand Theft Arcadia 3D Android Playtest 0.3.0
           prerelease: true
           draft: false
           files: grand-theft-arcadia/app/build/outputs/apk/debug/app-debug.apk
