@@ -29,7 +29,7 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN)
         val root = FrameLayout(this)
-        game = ArcadiaSurface()
+        game = ArcadiaSurface(this)
         root.addView(game)
         hud = TextView(this).apply {
             text = "ARCADIA  •  EAST DISTRICT     CASH  ₦0\nREACH THE GOLD BEACON"
