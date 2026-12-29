@@ -1,0 +1,19 @@
+name: Validate Arcadia Godot project
+
+on:
+  push:
+    branches: [arcadia-next-gen]
+    paths:
+      - 'grand-theft-arcadia/godot/**'
+      - '.github/workflows/arcadia-godot-check.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse and import project
+        run: godot --headless --editor --path grand-theft-arcadia/godot --quit
